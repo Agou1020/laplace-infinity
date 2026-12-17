@@ -320,7 +320,7 @@ class AudioManager{
  if(this.track>=0)this.positions[this.track]=this.step;this.track=i;this.step=this.positions[i]||0;this.layer=a.createGain();this.layer.connect(this.bus.music);this.layer.connect(this.delay);this.layer.gain.value=0;this.layer.gain.setTargetAtTime(1,t,.11);this.next=t+.025}
  update(){let t=this.a.currentTime,r=run;if(document.hidden||this.a.state!=='running')return;
  let i=state==='SETTINGS'&&preview>=0?preview:state==='RESULT'?(r.win?5:6):state==='SKIP'||state==='QUESTION'||state==='EXPLANATION'||r?.m===4?4:!r?0:r.boss?3:r.hot>r.t?2:1;
- this.switch(i,t);this.mix();if(active()){this.fx(7);if(r.speed>.4)this.fx(8);if(r.hp<25)this.fx(15)}
+ this.switch(i,t);this.mix();if(active()){this.fx(7);if(r.speed>.4)this.fx(8);if(r.hp<r.cap/3)this.fx(15)}
  if(this.next<t-.15)this.next=t+.01;
  while(this.next<t+.16){if(!cfg.mute&&!cfg.noMusic)this.bar(this.next,this.step,i,level,!!r?.boss?.phase);this.next+=15/scores[i][1];this.step++}}
  bar(t,step,i,L=0,phase=false){
@@ -489,7 +489,7 @@ else if(i===2||i===1||i===8){for(let j=0;j<14;j++){c.rotate(tau/14);let h=r*(.65
 else if(i===11){poly(seq(6).flatMap(j=>[cos(j*tau/6)*r,sin(j*tau/6)*r]),f.col+'22',f.col,2)}
 else for(let j=0;j<5;j++){c.rotate(tau/5);c.beginPath();c.arc(0,0,r,0,.95);c.strokeStyle=f.col;c.lineWidth=i===4?5:2;c.stroke();line(r,0,r-12,0,'white',2)}
 c.restore()}
-function help(){resetUI();panel('TUTORIAL','飛行學院',box('<b>01　穿越星群</b>'+p('按住任意位置滑動，或用方向鍵、WASD 移動。移動時主砲自動瞄準射擊，連續移動 2 秒主砲傷害增加 20%。停下後恢復普通火力，0.8 秒後停火，技能照常運作，躲開紅色預警，靠近青色水晶升級。'))+box('<b>02　校準引擎</b>'+p('答題時戰鬥停止。若指數為 −2t，將 s 換成 s+2。首次答對得 100 分，重試得 60 或 30 分。升級題答對可選技能。放棄或看詳解後未答對，保留本級 25% 經驗及溢出經驗，題目存入錯題複習。首領護盾與寶箱請點戰場下方按鈕挑戰，護盾須答對才能破解。'))+box('<b>03　技能進化</b>'+p('每次升級主砲基礎傷害增加 10%，最多增加 100%。主動技升到 Lv.5，取得指定被動技即進化。首答連對 3、5、10 題可取得史詩、傳說和覺醒。一般戰鬥加分上限為答題分的 2/3，完美閃避另計。'))+box('<b>04　極速體驗</b>'+p('吸收敵人掉落的水晶，集滿 12 XP 才會出現首次升級題，第 21 秒金翼精英登場。第 39 秒若尚未進化，系統會補足主力技能的合成條件。第 125 秒迎戰首領，戰鬥最多 150 秒。機體被擊破時自動救援，答題和選技能不計時。'))+box('<b>05　完美閃避</b>'+p('斜紋與箭頭標出鎖定範圍。看準機體中央白點，在命中前 0.26 秒內移出危險區，每次獲得 20 分，並在 2 秒內增傷 25%。閃避冷卻 1.65 秒。'))+wide('出發',()=>start(0),'go'))}
+function help(){resetUI();panel('TUTORIAL','飛行學院',box('<b>01　穿越星群</b>'+p('按住任意位置滑動，或用方向鍵、WASD 移動。移動時主砲自動瞄準射擊，連續移動 2 秒主砲傷害增加 20%。停下後恢復普通火力，0.8 秒後停火，技能照常運作，躲開紅色預警，靠近青色水晶升級。'))+box('<b>02　校準引擎</b>'+p('答題時戰鬥停止。若指數為 −2t，將 s 換成 s+2。首次答對得 100 分，重試得 60 或 30 分。升級題答對可選技能。放棄或看詳解後未答對，保留本級 25% 經驗及溢出經驗，題目存入錯題複習。首領護盾與寶箱請點戰場下方按鈕挑戰，護盾須答對才能破解。'))+box('<b>03　技能進化</b>'+p('每次升級主砲基礎傷害增加 10%，最多增加 100%。主動技升到 Lv.5，取得指定被動技即進化。首答連對 3、5、10 題可取得史詩、傳說和覺醒。一般戰鬥加分上限為答題分的 2/3，完美閃避另計。'))+box('<b>04　極速體驗</b>'+p('吸收敵人掉落的水晶，集滿 12 XP 才會出現首次升級題，第 21 秒金翼精英登場。第 39 秒若尚未進化，系統會補足主力技能的合成條件。第 125 秒迎戰首領，戰鬥最多 150 秒。每局首次被擊破時自動救援一次，恢復一半生命，答題和選技能不計時。'))+box('<b>05　完美閃避</b>'+p('斜紋與箭頭標出鎖定範圍。看準機體中央白點，在命中前 0.26 秒內移出危險區，每次獲得 20 分，並在 2 秒內增傷 25%。閃避冷卻 1.65 秒。'))+wide('出發',()=>start(0),'go'))}
 function mixInput(el){cfg[el.name]=+el.value;el.nextSibling.textContent=el.value+'%';am?.mix();save()}
 function settings(){let top=state==='SETTINGS'?$('article').scrollTop:0;resetUI();
 panel('SETTINGS','系統設定',box('<b>畫質</b><div class="quality">'+['低','中','高'].map((name,i)=>btn((cfg.quality===i?'✓ ':'')+name,()=>{
@@ -600,7 +600,36 @@ function confirmSkip(){
 }
 function openLevel(){
  let r=run;if(!active()||r.xp<r.goal||!r.kills||r.boss?.pending)return;
- r.xp-=r.goal;r.overflowAt=0;ask('升級')
+ r.xp-=r.goal;r.overflowAt=0;r.chargeTime=0;
+ resetUI();screen('CHARGING','');chime(523,784,1047)
+}
+function chargeFX(r){
+ let u=cfg.low?.78:min(1,r.chargeTime/1.06),v=viewport(),R=min(94,v.w*.205,H*.16),p=min(1,u/.64);
+ c.save();c.setTransform(ratio,0,0,ratio,0,0);
+ c.fillStyle='rgba(2,8,25,'+(.28+.48*p)+')';c.fillRect(0,0,W,H);
+ c.translate(v.cx,v.cy);
+ glow(0,0,R*1.65,cyan,.17+p*.2);
+ for(let j=0;j<3;j++){
+ c.save();c.rotate(j*tau/3+u*2);
+ for(let k=0;k<2;k++){
+ c.beginPath();c.arc(0,0,R*(.78+k*.12),0,(tau/3-.13)*(k?p:1));
+ c.strokeStyle=k?gold:'#72eaff';c.lineWidth=k?2.5:1;c.stroke()}
+ c.restore()}
+ let count=cfg.quality===0?12:24;
+ for(let i=0;i<count;i++){
+ let a=tau*i/count+p*1.1,d=R*(.23+1.9*(1-p)**2*(1+i%4*.23));
+ c.save();c.rotate(a);c.translate(d,0);c.globalAlpha=(1-p)*.96*clamp((R-abs(sin(a)*d))/20,0,1);
+ line(0,0,22,-8,grad(0,0,22,-8,cyan,'#41dfff00'),1.7);
+ poly([-6,0,0,-3,6,0,0,3],i%3?cyan:gold,'white',.65);c.restore()}
+ if(u>.55){c.save();c.globalAlpha=(1-u)*2;ellipse(0,0,R*(.5+3*(u-.55)),R*(.5+3*(u-.55)),cyan,1.8);c.restore()}
+ c.save();c.scale(R/78,R/78);let d=.6+.4*p;
+ c.scale(d,d);glow(0,0,69,cyan,.8,.14);
+ poly([0,-43,26,-2,0,41,-26,-2],grad(-18,-30,15,29,'#fff','#62fff1','#188ade','#1941ab'),'#cfffff',2);
+ poly([0,-43,0,9,-26,-2],'#ffffffcf');poly([0,9,26,-2,0,41],'#062c78a8');
+ line(-26,-2,0,9,'white');line(0,9,26,-2,'white');sparkle(0,-41,7,cyan);c.restore();
+ c.textAlign='center';c.font='bold 14px monospace';c.fillStyle=gold;c.fillText('XP  '+r.goal+' / '+r.goal,0,-R-12);
+ c.fillStyle='#ecffff';c.font='900 24px system-ui';c.fillText('升級挑戰',0,R+31);
+ c.fillStyle='#93f9ff';c.font='bold 14px system-ui';c.fillText('答對晉升 LV. '+(r.playerLv+1)+'　·　技能三選一',0,R+56);c.restore()
 }
 function bonusAction(){
  let r=run;if(!active())return;
@@ -621,7 +650,7 @@ panel('EXPLANATION',ok?'校準成功　+'+([100,60,30][tries]||0):'解題紀錄'
 function complete(ok){
 if(locked||!['QUESTION','EXPLANATION','SKIP'].includes(state))return;locked=true;
 if(context==='升級'&&!ok){remember();run.streak=0}
-let r=run,k=Q.k,pts=ok?[100,60,30,0][min(3,tries)]:0;r.done++;r.points+=pts;r.log.push([Q.params,pts]);cfg.stats[k][0]++;if(!ok||tries){cfg.stats[k][1]++;r.miss=min(2,r.miss+1)}else{r.first++;r.maxCombo=max(r.maxCombo,++r.streak);r.miss=0;r.hp=min(r.cap,r.hp+(r.hp<25?7:3));cfg.wrong=cfg.wrong.filter(v=>make(...v).id!==Q.id)}
+let r=run,k=Q.k,pts=ok?[100,60,30,0][min(3,tries)]:0;r.done++;r.points+=pts;r.log.push([Q.params,pts]);cfg.stats[k][0]++;if(!ok||tries){cfg.stats[k][1]++;r.miss=min(2,r.miss+1)}else{r.first++;r.maxCombo=max(r.maxCombo,++r.streak);r.miss=0;r.hp=min(r.cap,r.hp+(r.hp<r.cap/3?5:2));cfg.wrong=cfg.wrong.filter(v=>make(...v).id!==Q.id)}
 if(ok){cfg.right++;if([3,25].includes(cfg.right))fx(64)}save();
 if(context==='升級'){
  if(!ok){r.xp+=r.goal/4;r.skips++;r.overflowAt=r.xp>=r.goal?r.t+1.5:0;note('放棄升級　·　返還 '+r.goal/4+' XP',2.4);return play()}
@@ -651,7 +680,7 @@ return skillCard(i,rank,inc,value,fmt,ready)
 function gain(i,n,v){let r=run;r.lv[i]+=n;r.power[i]+=v;if(i===16){r.cap+=rates[4]*v;r.hp+=rates[4]*v}fx(41);
 let fresh=seq(12).filter(j=>evolved(j)&&!r.ev.includes(j));if(fresh.length){r.ev.push(...fresh);r.cine=1.85;r.fresh=fresh[0];spark(r.x,r.y,gold,65);fx(46);screen('EVOLUTION','');return}play()}
 function start(m,l=0,retry=false,force=-1){if(am){am.positions=[];am.track=-1}
-level=l;world=0;let r=run={zones:[],dodges:0,boost:0,dodgeCD:0,dodgeTime:0,heat:0,dps:0,rate:0,hot:0,wave:4,merge:0,travel:0,perk:pick(4),job:pick(3),climate:pick(3),bestChain:0,gems:0,eliteAt:21,supplyAt:9+rnd()*6,elites:0,eclipse:0,bonus:0,flashTime:0,buff:0,m,l,force,retry:retry&&cfg.wrong.length?cfg.wrong.slice():null,recent:[],last:[],done:0,first:0,miss:0,errors:0,streak:0,maxCombo:0,points:0,log:[],kills:0,bosses:0,locks:0,lv:seq(22).fill(0),power:seq(22).fill(0),ev:[],cd:seq(12).fill(0),reroll:3,hp:75,cap:75,shield:1,x:0,y:0,tilt:0,t:0,inv:0,fire:0,driveTime:0,coast:0,driveAmp:false,spawn:0,next:m===3?0:m===0?quickBossAt:55,playerLv:1,goal:12,skips:0,overflowAt:0,xp:0,objs:[],bul:[],drops:[],fx:[],boss:null,event:-1,eventAt:13,until:0,shipTime:6,notice:'滑動移動　·　收集水晶',note:4,hit:0,slow:0,combo:0};
+level=l;world=0;let r=run={zones:[],dodges:0,boost:0,dodgeCD:0,dodgeTime:0,heat:0,dps:0,rate:0,hot:0,wave:4,merge:0,travel:0,perk:pick(4),job:pick(3),climate:pick(3),bestChain:0,gems:0,eliteAt:21,supplyAt:9+rnd()*6,elites:0,eclipse:0,bonus:0,flashTime:0,buff:0,m,l,force,retry:retry&&cfg.wrong.length?cfg.wrong.slice():null,recent:[],last:[],done:0,first:0,miss:0,errors:0,streak:0,maxCombo:0,points:0,log:[],kills:0,bosses:0,locks:0,lv:seq(22).fill(0),power:seq(22).fill(0),ev:[],cd:seq(12).fill(0),reroll:3,hp:55,cap:55,shield:1,x:0,y:0,tilt:0,t:0,inv:0,fire:0,driveTime:0,coast:0,driveAmp:false,spawn:0,next:m===3?0:m===0?quickBossAt:55,playerLv:1,goal:12,skips:0,overflowAt:0,xp:0,objs:[],bul:[],drops:[],fx:[],boss:null,event:-1,eventAt:13,until:0,shipTime:6,notice:'滑動移動　·　收集水晶',note:4,hit:0,slow:0,combo:0};
 if(m===4)return ask('練習');fx(5);if(!departure)fx(6);fx(11);
 r.notice=perkNames[r.perk]+' · '+jobs[r.job];r.note=3.5;
 r.spawn=m===3?5.5:.85;r.wave=17;r.approach=0;r.side=rnd()<.5?1:-1;
@@ -673,7 +702,7 @@ let action=$('#battleAction'),label=b?.pending?'破解首領護盾　›':r.xp>=
 action.textContent=label;action.classList.toggle('ready',!!label);
 let canLv=r.xp>=r.goal&&r.kills&&!b?.pending;
 action.classList.toggle('guide-glow',!!canLv&&!cfg.tips?.level);
-if(canLv)showTip('level','經驗已滿！點擊下方按鈕答題升級',4);
+if(canLv)showTip('level','經驗已滿！答對挑戰即可升級',4);
 $('#sector').innerHTML=zones[level]+'<b>'+timer+'</b>'+sm(b?r.m===0?'剩 '+Math.ceil(max(0,quickDuration-r.t))+'s':'BOSS 戰':r.victory&&r.m!==2?'已突破':'BOSS '+Math.ceil(max(0,r.next-r.t))+'s');
 $('#combat').innerHTML='<b>'+score()+' 分</b>'+sm('擊破 '+r.kills);
 $('.warden').innerHTML=b?bossNames[level]+'　'+(b.pending?'⬡ 護盾鎖定':b.hp<b.max*.5?'Ⅱ':'Ⅰ')+gauge('bossLife',percent(b.hp*min(1,(r.t-b.entry)/1.4),b.max)):'';
@@ -694,7 +723,7 @@ function previewReward(ok){
 let r=run,s=ok&&!tries?r.streak+1:0,rank=s>=10?4:s>=5?3:s>=3?2:s?1:0;
 if(!ok)return '';
 let label=r.m===4?'完成練習題':context==='護盾'&&r.locks>1?'護盾剩餘 '+(r.locks-1)+' 層':(tries>=2?'基礎強化':quality[rank]+'以上技能')+' · 三選一';
-return '<div class="prize"><b>✓ '+label+(context==='升級'&&r.playerLv<=10?' · 主砲 +10%':'')+'</b>'+sm('首答連擊 × '+s+(r.m!==4&&s?(r.cap-r.hp<1?'　生命已滿':'　回復 '+min(r.cap-r.hp,r.hp<25?7:3).toFixed(0)+' HP'):''))+'</div>'}
+return '<div class="prize"><b>✓ '+label+(context==='升級'&&r.playerLv<=10?' · 主砲 +10%':'')+'</b>'+sm('首答連擊 × '+s+(r.m!==4&&s?(r.cap-r.hp<1?'　生命已滿':'　回復 '+min(r.cap-r.hp,r.hp<r.cap/3?5:2).toFixed(0)+' HP'):''))+'</div>'}
 function elite(){
 let r=run,where=offset(r,choose([-.65,-2.45]),min(viewport().w*.39,H*.27)),o=spawn(9,0,where);
 if(!o)return;o.elite=true;o.rad=29;o.hp=o.max=165+level*54+min(120,r.ev.length*36);o.wait=1.8;r.elites++;note('金翼監察者 · 閃避扇形能量波',2.3);fx(24,o)}
@@ -802,7 +831,7 @@ let r=run;if(!boss&&r.objs.length>=enemyLimit(r)-(k===9?0:1))return;let hp=boss?
 let o={...pos||offset(r,rnd()*tau,d),k,hp,max:hp,boss,rad:boss?43:k===8?22:16,t:0,wait:boss?1.9:1+rnd()*2,attack:0,ice:0,burn:0,flash:0};r.objs.push(o);if(boss){o.entry=r.t;r.boss=o;r.hitsBefore=r.hit;play();fx(56);r.intro=r.t;note('警報　'+bossNames[level])}return o}
 function spark(x,y,col,n=10){let r=run;for(let i=0;i<n&&r.fx.length<(!cfg.quality?54:slow||cfg.power?90:260);i++){let v=vector(rnd()*tau,30+rnd()*160);r.fx.push({x,y,v,col,life:.3+rnd()*.45})}}
 function effect(o,col,rad=0,end=null,label=''){if(run.fx.length<300)run.fx.push({x:o.x,y:o.y,col,rad,end:end&&{x:end.x,y:end.y},label,life:label?.52:.28})}
-function hurt(n){let r=run;if(r.inv>0)return;r.inv=r.hp<30?1.2:.95;if(r.shield){fx(--r.shield?12:13);r.ripple=r.t+.4}else{r.hp-=n;r.hit++;fx(14)}spark(r.x,r.y,red);burstMetal(r)}
+function hurt(n){let r=run;if(r.inv>0)return;r.inv=r.hp<r.cap*.4?1.2:.95;if(r.shield){fx(--r.shield?12:13);r.ripple=r.t+.4}else{r.hp-=n;r.hit++;fx(14)}spark(r.x,r.y,red);burstMetal(r)}
 function damage(o,n){if(o.hp<=0||o.boss&&run.t-o.entry<.65)return;let r=run,critical=n>=8&&rnd()<(r.perk===3?.31:.13);if(o.reflect>r.t)n*=.4;if(critical){n*=1.8;fx(23,o)}else if(n>=4)fx(20,o);if(r.boost>r.t)n*=1.25;if(r.buff>r.t)n*=1.28;if(o.boss&&r.m===0){
 let age=r.t-o.entry;
 if(age<15)n=min(n,max(0,o.hp-o.max*max(.025,1-age/15)));
@@ -1093,10 +1122,10 @@ r.bul=r.bul.filter(b=>b.life>0);
 let dead=r.objs.filter(o=>o.hp<=0);r.objs=r.objs.filter(o=>o.hp>0);
 for(let o of dead){r.rate+=.45;fx(o.k===8?22:o.k===2?29:21,o,1+min(18,r.combo)*.02);if(o.k===2){effect(o,purple,53);pulse(2,o,52,false)}r.combo=r.t<r.chain?r.combo+1:1;r.chain=r.t+2.4;r.kills++;r.bestChain=max(r.combo,r.bestChain);r.bonus+=Math.round(10*(chainBonus(r)-1));burstMetal(o);if(o.elite){r.flashTime=.36;r.eliteWon=true;r.drops.push({x:o.x,y:o.y,supply:true});note('精英擊破 · 能源補給');fx(25,o);for(let j=1;j<=3;j++)effect(o,gold,38*j)}r.kick=o.boss?8:min(3,1+r.combo*.15);tone(138+min(25,r.combo)*18,.1,.065);spark(o.x,o.y,[cyan,gold,purple][cfg.fx],o.boss?90:12);r.drops.push({x:o.x,y:o.y});if(event===2&&r.rain>0){for(let j=0;j<3&&r.rain>0;j++,r.rain--)r.drops.push(offset(o,j*tau/3,32))}if(o.k===2)for(let j of [-1,1]){let child=spawn(0,0,offset(o,j,25));if(child){child.rad=11;child.small=true;child.hp*=.65}}
 if(o.boss){for(let j=1;j<=4;j++)effect(o,hues[level],j*55);r.boss=null;r.bosses++;r.clean||=r.hit===r.hitsBefore;fx(59,o);r.zones=[];r.bul=[];r.objs=[];r.victory=r.t+1.3;note('核心已擊破');if(r.m===2){level=(level+1)%5;r.next=r.t+50;play()}}}
-if(r.t>=r.merge)collect(r);r.drops=r.drops.filter(o=>{let d=dist(o,r);if(d<22){if(o.supply){r.hp=min(r.cap,r.hp+12);r.buff=r.t+7;note('補給 · 回復 12 HP，增傷 7 秒');chime(523,784,1047);return false}r.gems+=o.mass||1;r.xp+=(o.mass||1)*(event===1?2:1);r.pickChain=r.lastGem>r.t?min(10,r.pickChain+1):0;r.lastGem=r.t+.42;fx(r.pickChain?40:39,null,1+r.pickChain*.059);return false}if(r.t-o.born>7||d<108+stat(18)*34+(r.perk===1?84:0)){let a=angle(o,r);o.speed=min(525,(o.speed||65)+dt*1040);o.last={x:o.x,y:o.y};Object.assign(o,offset(o,a+.24,min(d,dt*o.speed)))};return true});
+if(r.t>=r.merge)collect(r);r.drops=r.drops.filter(o=>{let d=dist(o,r);if(d<22){if(o.supply){r.hp=min(r.cap,r.hp+8);r.buff=r.t+7;note('補給 · 回復 8 HP，增傷 7 秒');chime(523,784,1047);return false}r.gems+=o.mass||1;r.xp+=(o.mass||1)*(event===1?2:1);r.pickChain=r.lastGem>r.t?min(10,r.pickChain+1):0;r.lastGem=r.t+.42;fx(r.pickChain?40:39,null,1+r.pickChain*.059);return false}if(r.t-o.born>7||d<108+stat(18)*34+(r.perk===1?84:0)){let a=angle(o,r);o.speed=min(525,(o.speed||65)+dt*1040);o.last={x:o.x,y:o.y};Object.assign(o,offset(o,a+.24,min(d,dt*o.speed)))};return true});
 if(r.m===0&&r.t>=quickDuration){r.t=quickDuration;return finish(!!r.bosses)}
 if(r.victory&&r.m!==2){r.inv=2;if(r.t>=r.victory)return finish(true);return}
-if(r.hp<=0){if(r.m!==0)return finish(false);r.hp=r.cap*.5;r.inv=2;r.shield=1;r.bul=[];r.rescue=(r.rescue||0)+1;note('體驗救援 · 2 秒無敵')}
+if(r.hp<=0){if(r.m!==0||r.rescue)return finish(false);r.hp=Math.ceil(r.cap*.5);r.inv=2;r.shield=1;r.bul=[];r.rescue=(r.rescue||0)+1;note('最後救援 · 2 秒無敵')}
 if(r.boss?.pending&&!r.boss.prompt){r.boss.prompt=true;note('護盾鎖定 · 點下方按鈕解題',3);hud()}
 // 新拾取的水晶一旦補滿就出題。只有上次結算留下的整級經驗才稍等，避免連跳。
 if(r.kills&&r.xp>=r.goal&&!r.boss?.pending&&r.t>=r.overflowAt)return openLevel();
@@ -1204,17 +1233,21 @@ else if(f.arc)bolt(f.x,f.y,f.end.x,f.end.y,f.col);else if(f.end){if(!cfg.low&&!s
 else{let rad=f.rad*(1-f.life*3);ellipse(f.x,f.y,rad,rad,f.col,3);glow(f.x,f.y,rad,f.col,.24)}}
 r.fx=r.fx.filter(f=>f.life>0);c.globalAlpha=1;for(let o of r.objs){if(o.cast)for(let q of o.cast)drawZone(q);if(visible(o,100))charging(o)}for(let q of r.zones)drawZone(q);if(r.zones.length||r.objs.some(z=>z.cast)){ellipse(r.x,r.y,5,5,'#03142c');ellipse(r.x,r.y,3,3,'white');ellipse(r.x,r.y,7,7,cyan,1)}c.restore();visor(r,view);
 if(drag&&!cfg.direct){ellipse(drag.a,drag.b,40,40,'#99deff66',2);let z=offset({x:drag.a,y:drag.b},Math.atan2(drag.y-drag.b,drag.x-drag.a),min(36,Math.hypot(drag.x-drag.a,drag.y-drag.b)));ellipse(z.x,z.y,15,15,'#94ffff66')}
-c.restore();if(state==='EVOLUTION'){c.fillStyle='#02081788';c.fillRect(0,0,W,H);c.save();c.translate(W/2,H/2-74);let scale=clamp((1.85-r.cine)*5,.75,1.2);c.scale(scale,scale);c.translate(-32,-32);c.scale(2,2);c.strokeStyle=gold;c.lineWidth=2;c.stroke(new Path2D(insignia[r.fresh]));c.restore();for(let j=0;j<24;j++){let a=tau*j/24+clock,d=40+180*Math.abs(r.cine-1);line(W/2+d*cos(a),H/2+d*sin(a),W/2+(d+23)*cos(a),H/2+(d+23)*sin(a),gold,2)}glow(W/2,H/2,185,gold,.7);c.textAlign='center';c.fillStyle='white';c.font='bold 32px system-ui';c.fillText(evo[r.fresh],W/2,H/2);c.textAlign='left'}}
+c.restore();if(state==='CHARGING')chargeFX(r);if(state==='EVOLUTION'){c.fillStyle='#02081788';c.fillRect(0,0,W,H);c.save();c.translate(W/2,H/2-74);let scale=clamp((1.85-r.cine)*5,.75,1.2);c.scale(scale,scale);c.translate(-32,-32);c.scale(2,2);c.strokeStyle=gold;c.lineWidth=2;c.stroke(new Path2D(insignia[r.fresh]));c.restore();for(let j=0;j<24;j++){let a=tau*j/24+clock,d=40+180*Math.abs(r.cine-1);line(W/2+d*cos(a),H/2+d*sin(a),W/2+(d+23)*cos(a),H/2+(d+23)*sin(a),gold,2)}glow(W/2,H/2,185,gold,.7);c.textAlign='center';c.fillStyle='white';c.font='bold 32px system-ui';c.fillText(evo[r.fresh],W/2,H/2);c.textAlign='left'}}
 let last=0,lag=0;
 function frame(now){requestAnimationFrame(frame);if(document.hidden||cfg.power&&now-last<31)return;let dt=min(.05,(now-last)/1000);last=now;
 if(!slow&&!cfg.power&&dt>.028&&++lag>70){slow=true;resize()}
 
 if(state==='MENU')lobbyTime+=dt;if(departure){clock+=dt;world+=dt;departure.t+=dt;if(departure.t<.84){render(dt);return}start(departure.m,departure.l);departure=null;render(0);return}if(state==='HANGAR'){clock+=dt;drawDock()}if(active()||state==='MENU'||state==='EVOLUTION'){clock+=dt;world+=dt*(cfg.low?.25:1)}
 if(active()){if(run.dodgeTime>0){run.dodgeTime-=dt;dt*=.38}else if(run.flashTime>0){run.flashTime-=dt;if(!cfg.low)dt*=.36}tick(dt)}
+else if(state==='CHARGING'){
+ run.chargeTime+=dt;
+ if(run.chargeTime>=(cfg.low?.52:1.06)){ask('升級');render(0);return}
+}
 else if(state==='COUNT'){run.count-=dt;if(run.count<=0)play();else $('article').textContent=Math.ceil(run.count)}
 else if(state==='EVOLUTION'){let old=run.cine;run.cine-=dt;if(old>1&&run.cine<=1){spark(run.x,run.y,gold,72);chime(659,988,1568);run.kick=6}if(run.cine<=0)play()}
 else if(state==='QUESTION'&&run.m===4&&opt.t){remain-=dt;$('#timer').textContent='剩餘 '+Math.ceil(remain)+' 秒';if(remain<=0)explain(false)}
-if(active()||['EVOLUTION','MENU'].includes(state)||cache!==level)render(state==='EVOLUTION'?dt*.3:dt)}
+if(active()||['EVOLUTION','MENU','CHARGING'].includes(state)||cache!==level)render(state==='EVOLUTION'?dt*.3:dt)}
 canvas.onpointerdown=e=>{if(active()&&!drag){canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,a:e.clientX,b:e.clientY,x:e.clientX,y:e.clientY}}};
 canvas.onpointermove=e=>{if(drag&&e.pointerId===drag.id){drag.x=e.clientX;drag.y=e.clientY}};
 canvas.onpointerup=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
